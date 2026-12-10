@@ -1,0 +1,12 @@
+meta:
+  environment: node
+  toolchain:
+    version: "20"
+
+build:
+  npm:
+    enabled: true
+
+run:
+  script: npm start
+  port: 3000
