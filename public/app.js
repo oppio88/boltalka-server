@@ -7,14 +7,14 @@ let currentPeer = null;
 const chats = {}; // peer -> {lastText, unread}
 
 function showAuth() {
-  $('auth-screen').style.display = 'flex';
-  $('chats-screen').style.display = 'none';
-  $('chat-screen').style.display = 'none';
+  $('auth-screen').classList.remove('hidden');
+  $('chats-screen').classList.add('hidden');
+  $('chat-screen').classList.add('hidden');
 }
 function showChats() {
-  $('auth-screen').style.display = 'none';
-  $('chats-screen').style.display = 'flex';
-  $('chat-screen').style.display = 'none';
+  $('auth-screen').classList.add('hidden');
+  $('chats-screen').classList.remove('hidden');
+  $('chat-screen').classList.add('hidden');
   $('me-name').textContent = me;
   $('me-avatar').textContent = me[0].toUpperCase();
   renderChatList();
@@ -114,9 +114,9 @@ async function openChat(peer) {
   currentPeer = peer;
   if (chats[peer]) chats[peer].unread = 0;
   renderChatList();
-  $('auth-screen').style.display = 'none';
-  $('chats-screen').style.display = 'none';
-  $('chat-screen').style.display = 'flex';
+  $('auth-screen').classList.add('hidden');
+  $('chats-screen').classList.add('hidden');
+  $('chat-screen').classList.remove('hidden');
   $('peer-name').textContent = peer;
   $('peer-avatar').textContent = peer[0].toUpperCase();
   $('peer-status').textContent = '';
