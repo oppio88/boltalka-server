@@ -75,6 +75,7 @@ const app = express();
 app.use(cors());
 app.use(express.json({ limit: '150mb' }));
 app.use('/uploads', express.static(UPLOADS_DIR));
+app.use(express.static(path.join(__dirname, 'public')));
 
 app.post('/api/register', (req, res) => {
   const result = registerUser(req.body.username, req.body.password);

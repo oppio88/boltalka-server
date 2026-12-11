@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>BolTalka</title>
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="BolTalka">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Экран входа -->
+  <div id="auth-screen" class="screen">
+    <div class="auth-card">
+      <div class="logo">💬</div>
+      <h1>BolTalka</h1>
+      <p class="subtitle">Мессенджер для общения с друзьями</p>
+      <input id="auth-login" type="text" placeholder="Логин" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <input id="auth-password" type="password" placeholder="Пароль" autocomplete="current-password">
+      <button id="auth-btn" class="btn-primary">Войти</button>
+      <button id="auth-toggle" class="btn-link">Нет аккаунта? Зарегистрироваться</button>
+      <div id="auth-error" class="error"></div>
+    </div>
+  </div>
+
+  <!-- Экран чатов -->
+  <div id="chats-screen" class="screen hidden">
+    <header class="header">
+      <div class="header-left">
+        <div class="avatar" id="me-avatar"></div>
+        <div>
+          <div class="header-title" id="me-name"></div>
+          <div class="header-sub" id="conn-status">подключение…</div>
+        </div>
+      </div>
+      <button id="logout-btn" class="btn-icon" title="Выйти">⎋</button>
+    </header>
+    <div class="chat-list" id="chat-list"></div>
+    <button id="new-chat-btn" class="fab">＋</button>
+  </div>
+
+  <!-- Экран переписки -->
+  <div id="chat-screen" class="screen hidden">
+    <header class="header">
+      <button id="back-btn" class="btn-icon">←</button>
+      <div class="avatar" id="peer-avatar"></div>
+      <div class="header-title" id="peer-name"></div>
+      <div class="header-sub" id="peer-status"></div>
+    </header>
+    <div class="messages" id="messages"></div>
+    <div class="typing-hint hidden" id="typing-hint">печатает…</div>
+    <footer class="composer">
+      <button id="attach-btn" class="btn-icon">📎</button>
+      <input id="file-input" type="file" class="hidden" accept="*/*">
+      <input id="msg-input" type="text" placeholder="Сообщение…" autocomplete="off">
+      <button id="send-btn" class="btn-send">➤</button>
+    </footer>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
